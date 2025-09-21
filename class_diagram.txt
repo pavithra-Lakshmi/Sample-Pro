@@ -1,0 +1,23 @@
+
+package com.example.library {
+  class Book
+  class Patron
+  class Loan
+  class Reservation
+  class Library
+  interface RecommendationStrategy
+  class SimpleRecommendationStrategy
+  class BookFactory
+
+  Library "1" -- "*" Book : manages
+  Library "1" -- "*" Patron : manages
+  Library "1" -- "*" Loan : activeLoansByIsbn
+  Loan --> Book
+  Loan --> Patron
+  Reservation --> Book
+  Reservation --> Patron
+  Library ..> RecommendationStrategy
+  SimpleRecommendationStrategy ..|> RecommendationStrategy
+  BookFactory ..> Book
+}
+
